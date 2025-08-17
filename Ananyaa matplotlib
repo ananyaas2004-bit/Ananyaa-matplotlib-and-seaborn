@@ -1,0 +1,58 @@
+Creating piecharts using matplotlib
+Fields=['AI','ML','DS','DL','DJ']
+div_a=[12,34,23,36,28]
+div_b=[14,45,67,34,30]
+div_c=[16,18,35,56,70]
+plt.pie(div_a,labels=Fields,colors=['r','g','b','c','y'],explode=[0,0,0,0,0],autopct="%0.1f%%",shadow=True,startangle=180
+        ,textprops={'fontsize':15},wedgeprops={'linewidth':3,'edgecolor':'w'})
+plt.show()
+
+Using subplot to create many charts
+plt.figure(figsize=(20,6))
+plt.subplot(1,2,1)
+pos=[1,3,4,5,6,7,10,12,13,15]
+runs=[23,46,64,72,81,90,96,100,102,105]
+plt.plot(pos,runs,color='r',linewidth=2,linestyle='--')
+plt.axis=[0,17,0,120]
+plt.xlabel='Positions'
+plt.ylabel='runs'
+plt.legend(['Scores'],loc=2)
+plt.subplot(1,2,2)
+Fields=['AI','ML','DS','DL','DJ']
+div_a=[12,34,23,36,28]
+div_b=[14,45,67,34,30]
+div_c=[16,18,35,56,70]
+plt.pie(div_a,labels=Fields,colors=['r','g','b','c','y'],explode=[0,0,0,0,0],autopct="%0.1f%%",shadow=True,startangle=180
+        ,textprops={'fontsize':15},wedgeprops={'linewidth':3,'edgecolor':'w'})
+plt.show()
+
+lineplots using seaborn
+import pandas as pd
+import seaborn as sns
+data={'Dates':[16,22,24,26,28],'Months':[1,2,4,5,6]}
+df=pd.DataFrame(data)
+sns.lineplot(x='Months',y='Dates',data=df)
+plt.show()
+
+
+Distribution plot using seaborn
+plt.figure=(figuresize=(20,6))
+sns.distplot(df['Windspeed'],bins=bins,kde=False,
+             hist_kws={'color':'c','edgecolor':'y','linewidth':0.5,'linestyle':'--'},lablel='wind speed in km/hr')
+plt.title('Histogram of wind speed (km/hr)',fontsize=17)
+plt.xticks(bins)
+plt.grid(color='k,linestyle='--')
+plt.show()
+
+Scatter plot using seaborn
+plt.figure(figuresize=(20,6))
+plt.scatterplot(x='Wind speed',y='Wind direction',hue='Station city',style='Station city',size='Stationcity',sizes=(120,180))
+plt.grid(color='k'linewidth=12,linestyle='--')
+plt.legend()
+plt.show()
+
+Heatmap using seaborn(only for numerical values)
+plt.figure(figuresize=(20,6))
+sns.heatmap(new.corr(),annot=True,linewidth=1)
+plt.title("Correlation between values",fontsize=20)
+plt.show()
